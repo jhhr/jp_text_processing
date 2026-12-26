@@ -153,9 +153,14 @@ def conjugation_by_mecab(stem: str, kana_text: str, okuri_dict: dict) -> Conjuga
             for following, ending_length in MISTAKEN_PAST_TENSES.items():
                 if kana_text.startswith(following, end):
                     return Conjugation(end + ending_length, True, next_word_end)
-        if last.inflection_type == Inflection.dictionary_form and token.headword == "なる":
+        if (
+            token.headword == "なる"
+            and last.part_of_speech == MecabPartOfSpeech.verb
+            and last.inflection_type == Inflection.dictionary_form
+        ):
             # 行くなって is what somebody said, 行くな and って, though MeCab has the て-form of なる there.
-            # That can't be, なる doesn't go on the dictionary form of a verb
+            # That can't be, なる doesn't go on the dictionary form of a verb. It has the same for
+            # 高いなって and 行ったなって, but the な in those is no ending, only a verb is forbidden
             return Conjugation(end + len("な"), True, next_word_end)
         if token.headword == ("でる" if voices_te(last) else "てる"):
             # いる on a て, which is where the okurigana ends as it does in 食べている

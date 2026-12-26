@@ -359,6 +359,23 @@ CASES = [
         id="行[い]く + くなって",
     ),
     pytest.param(
+        # な only forbids a verb, on anything else it is a word of its own
+        "いなって",
+        "い",
+        "高",
+        "たか",
+        ("い", "なって", "full_okuri", "adj-i"),
+        id="高[たか]い + いなって",
+    ),
+    pytest.param(
+        "ったなって",
+        "く",
+        "行",
+        "い",
+        ("った", "なって", "full_okuri", "v5k-s"),
+        id="行[い]く + ったなって",
+    ),
+    pytest.param(
         # nor here, where it has いも
         "かれたいもの",
         "く",
