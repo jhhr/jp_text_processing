@@ -201,6 +201,41 @@ CASES = [
         ("すれど", "", "full_okuri", "vs-i"),
         id="為[す]る + すれど",
     ),
+    # the next word begins like a conjugation, and the okurigana ends before it
+    pytest.param(
+        "きながら",
+        "く",
+        "歩",
+        "ある",
+        ("き", "ながら", "full_okuri", "v5k"),
+        id="歩[ある]く + きながら",
+    ),
+    pytest.param(
+        "くなる",
+        "い",
+        "高",
+        "たか",
+        ("く", "なる", "full_okuri", "adj-i"),
+        id="高[たか]い + くなる",
+    ),
+    pytest.param(
+        # MeCab knows 飛びたつ as one word, so び being a form of 飛ぶ is what there is to go by
+        "びたつ",
+        "ぶ",
+        "飛",
+        "と",
+        ("び", "たつ", "full_okuri", "v5b"),
+        id="飛[と]ぶ + びたつ",
+    ),
+    pytest.param(
+        # MeCab doesn't know 抔う, and makes 抔 a noun with a word いなよ after it
+        "いなよ",
+        "う",
+        "抔",
+        "すく",
+        ("い", "なよ", "full_okuri", "v5u"),
+        id="抔[すく]う + いなよ",
+    ),
     # partial okuri tests
     pytest.param(
         # 聞[き]い is only the start of 聞[き]いて/聞[き]いた, the text ends mid-conjugation
@@ -220,6 +255,32 @@ CASES = [
         ("い", "た", "partial_okuri", "v5g"),
         id="泳[およ]ぐ + いた",
     ),
+    # The walk stopped part-way, but in no other word: these are conjugations not in the table
+    pytest.param(
+        "られそう",
+        "べる",
+        "食",
+        "た",
+        ("られ", "そう", "partial_okuri", "v1"),
+        id="食[た]べる + られそう",
+    ),
+    pytest.param(
+        "なよ",
+        "べる",
+        "食",
+        "た",
+        ("な", "よ", "partial_okuri", "v1"),
+        id="食[た]べる + なよ",
+    ),
+    pytest.param(
+        # たく is an auxiliary to MeCab. きたくない would be right, but the table has no more than たい
+        "きたくない",
+        "く",
+        "行",
+        "い",
+        ("きた", "くない", "partial_okuri", "v5k-s"),
+        id="行[い]く + きたくない",
+    ),
     # empty okuri tests
     pytest.param(
         # 恥[は]ずかしげな is an i-adjective, not na-adjective!
@@ -230,10 +291,37 @@ CASES = [
         ("", "げな", "empty_okuri", "adj-i"),
         id="恥[は]ずかしい + げな",
     ),
+    pytest.param(
+        # 古くさい is the bare 古 and くさい, not 古く
+        "くさい",
+        "い",
+        "古",
+        "ふる",
+        ("", "くさい", "empty_okuri", "adj-i"),
+        id="古[ふる]い + くさい",
+    ),
+    pytest.param(
+        # 駆けずり回る: an ichidan verb is compounded by its bare stem, the け trimmed off here
+        "ずり",
+        "ける",
+        "駆",
+        "か",
+        ("", "ずり", "empty_okuri", "v1"),
+        id="駆[か]ける + ずり",
+    ),
+    pytest.param(
+        # the same, where the next word begins like 駆けます
+        "まわる",
+        "ける",
+        "駆",
+        "か",
+        ("", "まわる", "empty_okuri", "v1"),
+        id="駆[か]ける + まわる",
+    ),
     # no okuri tests
     pytest.param(
-        # only an i-adjective stem can stand bare; 見方 is the noun 見 plus かた, not 見る
-        # with an empty conjugation
+        # 見る has no okurigana but its conjugation, so its bare stem has none to find; 見方 is
+        # the noun 見 plus かた
         "かた",
         "る",
         "見",
@@ -248,6 +336,24 @@ CASES = [
         "よ",
         ("", "こむ", "no_okuri", None),
         id="読[よ]む + こむ",
+    ),
+    pytest.param(
+        # nor when the next word begins like 見ます
+        "まわる",
+        "る",
+        "見",
+        "み",
+        ("", "まわる", "no_okuri", None),
+        id="見[み]る + まわる",
+    ),
+    pytest.param(
+        # the noun 歌 with おしえて after it, which begins like 歌おう
+        "おしえて",
+        "う",
+        "歌",
+        "うた",
+        ("", "おしえて", "no_okuri", None),
+        id="歌[うた]う + おしえて",
     ),
     pytest.param(
         # さながら is a word of its own, and な would be the start of ない if 然る took it as 有る

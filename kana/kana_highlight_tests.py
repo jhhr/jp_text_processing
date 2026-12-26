@@ -4865,6 +4865,47 @@ CASES = [
         id="the concessive ど and ども are okurigana where the conditional ば is",
     ),
     pytest.param(
+        "駆",
+        "駆[か]けずり 回[まわ]る",
+        True,
+        {
+            "furigana": "<b> 駆[か]け</b>ずり 回[まわ]る",
+            "furikanji": "<b> か[駆]け</b>ずり まわ[回]る",
+            "kana_only": "<b>かけ</b>ずり まわる",
+            "furigana split": "<b><kun> 駆[か]</kun><oku>け</oku></b>ずり<kun> 回[まわ]</kun><oku>る</oku>",
+            "furigana merged": "<b><kun> 駆[か]</kun><oku>け</oku></b>ずり<kun> 回[まわ]</kun><oku>る</oku>",
+            "furikanji split": "<b><kun> か[駆]</kun><oku>け</oku></b>ずり<kun> まわ[回]</kun><oku>る</oku>",
+            "furikanji merged": "<b><kun> か[駆]</kun><oku>け</oku></b>ずり<kun> まわ[回]</kun><oku>る</oku>",
+            "kana_only split": "<b><kun>か</kun><oku>け</oku></b>ずり <kun>まわ</kun><oku>る</oku>",
+            "kana_only merged": "<b><kun>か</kun><oku>け</oku></b>ずり <kun>まわ</kun><oku>る</oku>",
+        },
+        id="an ichidan verb's bare stem is its okurigana before another word",
+    ),
+    pytest.param(
+        # ま and な begin ます and ない, and くな begins くない
+        None,
+        "駆[か]けまわりながら 食[た]べまくって 高[たか]くなる",
+        True,
+        {
+            "furigana": " 駆[か]けまわりながら 食[た]べまくって 高[たか]くなる",
+            "furikanji": " か[駆]けまわりながら た[食]べまくって たか[高]くなる",
+            "kana_only": "かけまわりながら たべまくって たかくなる",
+            "furigana split": "<kun> 駆[か]</kun><oku>け</oku>まわりながら<kun> 食[た]</kun><oku>べ</oku>まくって"
+            "<kun> 高[たか]</kun><oku>く</oku>なる",
+            "furigana merged": "<kun> 駆[か]</kun><oku>け</oku>まわりながら<kun> 食[た]</kun><oku>べ</oku>まくって"
+            "<kun> 高[たか]</kun><oku>く</oku>なる",
+            "furikanji split": "<kun> か[駆]</kun><oku>け</oku>まわりながら<kun> た[食]</kun><oku>べ</oku>まくって"
+            "<kun> たか[高]</kun><oku>く</oku>なる",
+            "furikanji merged": "<kun> か[駆]</kun><oku>け</oku>まわりながら<kun> た[食]</kun><oku>べ</oku>まくって"
+            "<kun> たか[高]</kun><oku>く</oku>なる",
+            "kana_only split": "<kun>か</kun><oku>け</oku>まわりながら <kun>た</kun><oku>べ</oku>まくって "
+            "<kun>たか</kun><oku>く</oku>なる",
+            "kana_only merged": "<kun>か</kun><oku>け</oku>まわりながら <kun>た</kun><oku>べ</oku>まくって "
+            "<kun>たか</kun><oku>く</oku>なる",
+        },
+        id="the next word is not okurigana though it begins like a conjugation",
+    ),
+    pytest.param(
         "不",
         # The shorter onyomi フ should be matched instead of フツ
         "不都合[ふつごう]",
