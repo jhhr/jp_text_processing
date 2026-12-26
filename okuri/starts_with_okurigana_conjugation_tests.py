@@ -151,6 +151,56 @@ CASES = [
         ("った", "", "full_okuri", "v5r"),
         id="去[さ]る + った",
     ),
+    pytest.param(
+        "れど",
+        "る",
+        "然",
+        "さ.る",
+        ("れど", "", "full_okuri", "vr"),
+        id="然[さ]る + れど",
+    ),
+    pytest.param(
+        "らずんば",
+        "る",
+        "然",
+        "しか.る",
+        ("らずんば", "", "full_okuri", "vr"),
+        id="然[しか]る + らずんば",
+    ),
+    # Every conditional has its concessive
+    pytest.param(
+        "けども",
+        "く",
+        "行",
+        "い",
+        ("けども", "", "full_okuri", "v5k-s"),
+        id="行[い]く + けども",
+    ),
+    pytest.param(
+        "れどまだ",
+        "べる",
+        "食",
+        "た",
+        ("れど", "まだ", "full_okuri", "v1"),
+        id="食[た]べる + れどまだ",
+    ),
+    pytest.param(
+        "けれども",
+        "い",
+        "高",
+        "たか",
+        ("けれども", "", "full_okuri", "adj-i"),
+        id="高[たか]い + けれども",
+    ),
+    pytest.param(
+        # the euphonic す of する goes before the concessive as before the conditional
+        "すれど",
+        "る",
+        "為",
+        "す",
+        ("すれど", "", "full_okuri", "vs-i"),
+        id="為[す]る + すれど",
+    ),
     # partial okuri tests
     pytest.param(
         # 聞[き]い is only the start of 聞[き]いて/聞[き]いた, the text ends mid-conjugation
@@ -198,6 +248,16 @@ CASES = [
         "よ",
         ("", "こむ", "no_okuri", None),
         id="読[よ]む + こむ",
+    ),
+    pytest.param(
+        # さながら is a word of its own, and な would be the start of ない if 然る took it as 有る
+        # does
+        "ながら",
+        "る",
+        "然",
+        "さ.る",
+        ("", "ながら", "no_okuri", None),
+        id="然[さ]る + ながら",
     ),
 ]
 

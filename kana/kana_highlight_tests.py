@@ -4818,6 +4818,53 @@ CASES = [
         id="為る conjugations /4",
     ),
     pytest.param(
+        # 然り is さ or しか with the classical あり on it, and is still used in most of its forms
+        "然",
+        "然[さ]れど 然[しか]らば 然[しか]るべき 人[ひと]",
+        True,
+        {
+            "furigana": "<b> 然[さ]れど</b><b> 然[しか]らば</b><b> 然[しか]る</b>べき 人[ひと]",
+            "furikanji": "<b> さ[然]れど</b><b> しか[然]らば</b><b> しか[然]る</b>べき ひと[人]",
+            "kana_only": "<b>されど</b> <b>しからば</b> <b>しかる</b>べき ひと",
+            "furigana split": "<b><kun> 然[さ]</kun><oku>れど</oku></b><b><kun> 然[しか]</kun>"
+            "<oku>らば</oku></b><b><kun> 然[しか]</kun><oku>る</oku></b>べき<kun> 人[ひと]</kun>",
+            "furigana merged": "<b><kun> 然[さ]</kun><oku>れど</oku></b><b><kun> 然[しか]</kun>"
+            "<oku>らば</oku></b><b><kun> 然[しか]</kun><oku>る</oku></b>べき<kun> 人[ひと]</kun>",
+            "furikanji split": "<b><kun> さ[然]</kun><oku>れど</oku></b><b><kun> しか[然]</kun>"
+            "<oku>らば</oku></b><b><kun> しか[然]</kun><oku>る</oku></b>べき<kun> ひと[人]</kun>",
+            "furikanji merged": "<b><kun> さ[然]</kun><oku>れど</oku></b><b><kun> しか[然]</kun>"
+            "<oku>らば</oku></b><b><kun> しか[然]</kun><oku>る</oku></b>べき<kun> ひと[人]</kun>",
+            "kana_only split": "<b><kun>さ</kun><oku>れど</oku></b> <b><kun>しか</kun><oku>らば</oku></b> "
+            "<b><kun>しか</kun><oku>る</oku></b>べき <kun>ひと</kun>",
+            "kana_only merged": "<b><kun>さ</kun><oku>れど</oku></b> <b><kun>しか</kun><oku>らば</oku></b> "
+            "<b><kun>しか</kun><oku>る</oku></b>べき <kun>ひと</kun>",
+        },
+        id="然り conjugates as the classical verb it is",
+    ),
+    pytest.param(
+        "行",
+        "行[い]けども 行[い]けども 食[た]べれど 高[たか]けれども",
+        True,
+        {
+            "furigana": "<b> 行[い]けども</b><b> 行[い]けども</b> 食[た]べれど 高[たか]けれども",
+            "furikanji": "<b> い[行]けども</b><b> い[行]けども</b> た[食]べれど たか[高]けれども",
+            "kana_only": "<b>いけども</b> <b>いけども</b> たべれど たかけれども",
+            "furigana split": "<b><kun> 行[い]</kun><oku>けども</oku></b><b><kun> 行[い]</kun>"
+            "<oku>けども</oku></b><kun> 食[た]</kun><oku>べれど</oku><kun> 高[たか]</kun><oku>けれども</oku>",
+            "furigana merged": "<b><kun> 行[い]</kun><oku>けども</oku></b><b><kun> 行[い]</kun>"
+            "<oku>けども</oku></b><kun> 食[た]</kun><oku>べれど</oku><kun> 高[たか]</kun><oku>けれども</oku>",
+            "furikanji split": "<b><kun> い[行]</kun><oku>けども</oku></b><b><kun> い[行]</kun>"
+            "<oku>けども</oku></b><kun> た[食]</kun><oku>べれど</oku><kun> たか[高]</kun><oku>けれども</oku>",
+            "furikanji merged": "<b><kun> い[行]</kun><oku>けども</oku></b><b><kun> い[行]</kun>"
+            "<oku>けども</oku></b><kun> た[食]</kun><oku>べれど</oku><kun> たか[高]</kun><oku>けれども</oku>",
+            "kana_only split": "<b><kun>い</kun><oku>けども</oku></b> <b><kun>い</kun><oku>けども</oku></b> "
+            "<kun>た</kun><oku>べれど</oku> <kun>たか</kun><oku>けれども</oku>",
+            "kana_only merged": "<b><kun>い</kun><oku>けども</oku></b> <b><kun>い</kun><oku>けども</oku></b> "
+            "<kun>た</kun><oku>べれど</oku> <kun>たか</kun><oku>けれども</oku>",
+        },
+        id="the concessive ど and ども are okurigana where the conditional ば is",
+    ),
+    pytest.param(
         "不",
         # The shorter onyomi フ should be matched instead of フツ
         "不都合[ふつごう]",

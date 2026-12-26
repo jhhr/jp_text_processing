@@ -36,6 +36,9 @@ PART_OF_SPEECH_NUM: dict[int, list[str]] = {
     47: ["vs-s", "suru verb - special class"],
     # 為る itself, where the potential is できる
     48: ["vs-i", "suru verb - included"],
+    # Classical verbs built on あり, as 然り is on さ + あり. The conjugation table had no entries
+    # for these, so both the number and the entries are our own.
+    49: ["vr", "Irregular ru verb, plain form ends with -ri"],
 }
 
 E_I_ENDING_KANA: set[str] = {
@@ -116,6 +119,7 @@ def get_verb_noun_form_okuri(dict_form_verb_okuri: str, kanji: str, kanji_readin
         "vk",
         "v5aru",
         "v5r-i",
+        "vr",
     ]:
         # Change last kana to noun form
         return f"{dict_form_verb_okuri[:-1]}{GODAN_FORM_VERB_ENDINGS[dict_form_verb_okuri[-1]]}"
@@ -157,6 +161,10 @@ def get_part_of_speech(
     # However, all those forms fit into the i-adjective patterns
     if kanji in ["有", "在"] and okurigana == "る":
         return "v5r-i"
+    # 然り is only ever met in its classical forms (然れど, 然らば, 然るべき), never as 然ります or
+    # 然った, so it doesn't conjugate as 有る does
+    if kanji == "然" and okurigana == "る":
+        return "vr"
 
     # Handle vs-s vs vs-i for special suru verbs
     if okurigana in ["する"] and kanji_reading.endswith("っ"):
@@ -1460,7 +1468,33 @@ ALL_OKURI_BY_PART_OF_SPEECH: list[tuple[int, str] | tuple[int, str, str]] = [
     (48, "", "し"),
     # せず
     (48, "ず", "せ"),
+    (49, "り"),
+    (49, "る"),
+    (49, "れば"),
+    (49, "らば"),
+    (49, "らず"),
+    (49, "らずんば"),
+    (49, "らぬ"),
 ]
+
+# What the concessive puts in the place of the conditional's ば: 行けば, but 行けど and 行けども
+CONCESSIVE_ENDINGS = ("ど", "ども")
+
+
+def get_concessive_okuri(okuri: str) -> list[str]:
+    """
+    The concessive okurigana that go with a conditional one: れど and れども for れば.
+
+    Both are the same form of the verb or adjective with another particle on it, so whatever has
+    the one has the other and the list above only spells out the conditional.
+    :param okuri: An okurigana of ALL_OKURI_BY_PART_OF_SPEECH
+    :return: The concessive okurigana, none when the okurigana isn't a conditional. The classical
+        らば isn't one here: its ば is on another form, which takes no ど.
+    """
+    if len(okuri) < 2 or okuri[-1] != "ば" or okuri[-2] not in E_I_ENDING_KANA:
+        return []
+    return [f"{okuri[:-1]}{ending}" for ending in CONCESSIVE_ENDINGS]
+
 
 # Create a dict all possible kana progressions in the list of okurigana by part of speech.
 #
@@ -1505,12 +1539,13 @@ for item in ALL_OKURI_BY_PART_OF_SPEECH:
     if pos_id not in POSSIBLE_OKURIGANA_PROGRESSION_DICT:
         POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id] = {}
     # Recursively add each kana character of the okurigana to the dict
-    add_chars_to_dict(okuri, POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id])
+    for form in [okuri, *get_concessive_okuri(okuri)]:
+        add_chars_to_dict(form, POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id])
+        # If this okuri has a euphonic change entry, add the same progression for it too
+        if euph:
+            add_chars_to_dict(f"{euph}{form}", POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id])
     if not okuri and not euph:
         # A wholly blank entry marks a part of speech whose stem can stand with no
         # conjugation on it at all, e.g. 恥ずかし気な; only adj-i has one. add_chars_to_dict
         # has no character to hang that marker on, so it goes in here.
         add_char_dict("", POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id], is_last=True)
-    # If this okuri had a euphonic change entry, add the same progression for it too
-    if euph:
-        add_chars_to_dict(f"{euph}{okuri}", POSSIBLE_OKURIGANA_PROGRESSION_DICT[pos_id])
