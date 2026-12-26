@@ -78,6 +78,81 @@ GODAN_ENDINGS: dict[str, PartOfSpeech] = {
     "る": "v5r",
 }
 
+# The verbs in る whose okurigana says the wrong thing about how they conjugate. An ichidan verb is to
+# have the kana before its る in the okurigana (落ちる), a godan verb not to (走る), and these are the
+# ones in the kanji data that are written otherwise. The keys are readings as the kanji data has them.
+# Where a reading is shared by verbs of both kinds the value names the kanji that are meant, elsewhere
+# it is empty and they all are.
+GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
+    "いりま.じる": "",
+    "か.じる": "",
+    "こ.じる": "",
+    "し.げる": "",
+    "た.ける": "哮",
+    "つ.ねる": "",
+    "ね.じる": "",
+    "ひるが.える": "",
+    "ふ.ける": "耽酖",
+    "ふ.せる": "臥",
+    "ま.じる": "",
+    "も.じる": "",
+    "よ.ぎる": "",
+}
+ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
+    # There's no other way to write these, the kana before the る is all that the kanji has
+    "い.る": "居射鋳鑄鎔熔冶",
+    "え.る": "得獲",
+    "き.る": "着著服衣",
+    "で.る": "",
+    "に.る": "",
+    "ね.る": "寝寐寢",
+    "ひ.る": "",
+    "へ.る": "経經歴閲",
+    "み.る": "",
+    # Mostly for kanji not in common use
+    "うかがいみ.る": "",
+    "おい.る": "",
+    "おち.る": "",
+    "おびえ.る": "",
+    "かさね.る": "",
+    "かすめ.る": "",
+    "かね.る": "",
+    "かび.る": "",
+    "かり.る": "",
+    "かんがみ.る": "",
+    "がえんじ.る": "",
+    "くい.る": "",
+    "くれ.る": "",
+    "こえ.る": "",
+    "こめ.る": "",
+    "しい.る": "",
+    "すぎ.る": "",
+    "すすめ.る": "",
+    "すて.る": "",
+    "せめ.る": "",
+    "たずね.る": "",
+    "ちび.る": "",
+    "つき.る": "",
+    "ぬすみみ.る": "",
+    "ぬれ.る": "",
+    "のび.る": "",
+    "はじ.る": "",
+    "はせ.る": "",
+    "はなひ.る": "",
+    "ひきい.る": "",
+    "ほえ.る": "",
+    "ほけ.る": "",
+    "ほめ.る": "",
+    "まね.る": "",
+    "みち.る": "",
+    "むせ.る": "",
+    "もだえ.る": "",
+    "もぬけ.る": "",
+    "やせ.る": "",
+    "わかれ.る": "",
+    "わび.る": "",
+}
+
 # Ending kana for noun-form per ending kana in dictionary form
 GODAN_FORM_VERB_ENDINGS: dict[str, str] = {
     "う": "い",
@@ -131,6 +206,17 @@ def get_verb_noun_form_okuri(dict_form_verb_okuri: str, kanji: str, kanji_readin
     return ""
 
 
+def is_exception(exceptions: dict[str, str], reading: str, kanji: str) -> bool:
+    """
+    Whether one of the two dicts of misleadingly written verbs has a verb.
+    :param exceptions: GODAN_WRITTEN_AS_ICHIDAN or ICHIDAN_WRITTEN_AS_GODAN
+    :param reading: The reading of the verb, with a "." before its okurigana.
+    :param kanji: The kanji of the verb.
+    """
+    only_for_kanji = exceptions.get(reading)
+    return only_for_kanji is not None and (not only_for_kanji or kanji in only_for_kanji)
+
+
 # For getting the conjugation dict in POSSIBLE_OKURIGANA_PROGRESSION_DICT
 # we need to determine the word's part of speech.
 def get_part_of_speech(
@@ -142,7 +228,9 @@ def get_part_of_speech(
     Get the part of speech key for POSSIBLE_OKURIGANA_PROGRESSION_DICT for a word.
     :param okurigana: Always required.
     :param kanji: Required for identifying special irregular verbs.
-    :param kanji_reading: Required for vs-s special case only.
+    :param kanji_reading: The reading of the kanji, with or without the okurigana after a "." as in
+        the kanji data. Required for the vs-s special case, and for telling ichidan and godan verbs
+        apart where the okurigana doesn't.
     :return: part of speech key for POSSIBLE_OKURIGANA_PROGRESSION_DICT
         None if no part of speech key was found.
     """
@@ -183,12 +271,14 @@ def get_part_of_speech(
         return "adj-na"
 
     # Regular verb patterns
-    # Check ichidan vs godan
+    # Check ichidan vs godan, first the verbs that their okurigana is misleading for
+    dotted_reading = f"{kanji_reading.split('.')[0]}.{okurigana}"
+    if is_exception(GODAN_WRITTEN_AS_ICHIDAN, dotted_reading, kanji):
+        return "v5r"
+    if is_exception(ICHIDAN_WRITTEN_AS_GODAN, dotted_reading, kanji):
+        return "v1"
     if len(okurigana) >= 2 and okurigana.endswith("る") and okurigana[-2] in E_I_ENDING_KANA:
         # Verbs ending in eru/iru are ichidan
-        return "v1"
-    if kanji in ["見", "着", "煮", "似", "干", "居", "射", "鋳"] and okurigana == "る":
-        # Verbs that look like godan ru verbs but are actually ichidan verbs
         return "v1"
 
     # Godan verb endings

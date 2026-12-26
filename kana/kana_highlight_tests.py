@@ -4954,6 +4954,48 @@ CASES = [
         id="a whole conjugation that is only the start of the next word is not okurigana",
     ),
     pytest.param(
+        # 混じる is written like an ichidan verb, which would have no じった
+        "混",
+        "混[ま]じった 話[はなし]",
+        True,
+        {
+            "furigana": "<b> 混[ま]じった</b> 話[はなし]",
+            "furikanji": "<b> ま[混]じった</b> はなし[話]",
+            "kana_only": "<b>まじった</b> はなし",
+            "furigana split": "<b><kun> 混[ま]</kun><oku>じった</oku></b><kun> 話[はなし]</kun>",
+            "furigana merged": "<b><kun> 混[ま]</kun><oku>じった</oku></b><kun> 話[はなし]</kun>",
+            "furikanji split": "<b><kun> ま[混]</kun><oku>じった</oku></b><kun> はなし[話]</kun>",
+            "furikanji merged": "<b><kun> ま[混]</kun><oku>じった</oku></b><kun> はなし[話]</kun>",
+            "kana_only split": "<b><kun>ま</kun><oku>じった</oku></b> <kun>はなし</kun>",
+            "kana_only merged": "<b><kun>ま</kun><oku>じった</oku></b> <kun>はなし</kun>",
+        },
+        id="a godan verb in じる conjugates as one",
+    ),
+    pytest.param(
+        # written like godan verbs, as 練る and 切る are
+        "寝",
+        "寝[ね]たら 着[き]て 出[で]ます",
+        True,
+        {
+            "furigana": "<b> 寝[ね]たら</b> 着[き]て 出[で]ます",
+            "furikanji": "<b> ね[寝]たら</b> き[着]て で[出]ます",
+            "kana_only": "<b>ねたら</b> きて でます",
+            "furigana split": "<b><kun> 寝[ね]</kun><oku>たら</oku></b><kun> 着[き]</kun><oku>て</oku>"
+            "<kun> 出[で]</kun><oku>ます</oku>",
+            "furigana merged": "<b><kun> 寝[ね]</kun><oku>たら</oku></b><kun> 着[き]</kun><oku>て</oku>"
+            "<kun> 出[で]</kun><oku>ます</oku>",
+            "furikanji split": "<b><kun> ね[寝]</kun><oku>たら</oku></b><kun> き[着]</kun><oku>て</oku>"
+            "<kun> で[出]</kun><oku>ます</oku>",
+            "furikanji merged": "<b><kun> ね[寝]</kun><oku>たら</oku></b><kun> き[着]</kun><oku>て</oku>"
+            "<kun> で[出]</kun><oku>ます</oku>",
+            "kana_only split": "<b><kun>ね</kun><oku>たら</oku></b> <kun>き</kun><oku>て</oku> "
+            "<kun>で</kun><oku>ます</oku>",
+            "kana_only merged": "<b><kun>ね</kun><oku>たら</oku></b> <kun>き</kun><oku>て</oku> "
+            "<kun>で</kun><oku>ます</oku>",
+        },
+        id="an ichidan verb with nothing but る after the kanji conjugates as one",
+    ),
+    pytest.param(
         # られた is no more than the start of られたい to the table, but 考え[かんがえ] is a noun as well
         "考",
         "考[かんが]えられた 事[こと]",
