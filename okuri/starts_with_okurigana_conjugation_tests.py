@@ -316,6 +316,57 @@ CASES = [
         ("ったら", "なかった", "full_okuri", "v5u"),
         id="言[い]う + ったらなかった",
     ),
+    # The table has a longer conjugation here, that is only the start of the next word
+    pytest.param(
+        "くなら",
+        "く",
+        "行",
+        "い",
+        ("く", "なら", "full_okuri", "v5k-s"),
+        id="行[い]く + くなら",
+    ),
+    pytest.param(
+        "ったらしい",
+        "く",
+        "行",
+        "い",
+        ("った", "らしい", "full_okuri", "v5k-s"),
+        id="行[い]く + ったらしい",
+    ),
+    pytest.param(
+        "けどんどん",
+        "く",
+        "行",
+        "い",
+        ("け", "どんどん", "full_okuri", "v5k-s"),
+        id="行[い]く + けどんどん",
+    ),
+    pytest.param(
+        "たまわる",
+        "ける",
+        "受",
+        "う",
+        ("", "たまわる", "empty_okuri", "v1"),
+        id="受[う]ける + たまわる",
+    ),
+    pytest.param(
+        # but not here, where MeCab has the なって of なる
+        "くなって",
+        "く",
+        "行",
+        "い",
+        ("くな", "って", "full_okuri", "v5k-s"),
+        id="行[い]く + くなって",
+    ),
+    pytest.param(
+        # nor here, where it has いも
+        "かれたいもの",
+        "く",
+        "行",
+        "い",
+        ("かれたい", "もの", "full_okuri", "v5k-s"),
+        id="行[い]く + かれたいもの",
+    ),
     # partial okuri tests
     pytest.param(
         # 聞[き]い is only the start of 聞[き]いて/聞[き]いた, the text ends mid-conjugation

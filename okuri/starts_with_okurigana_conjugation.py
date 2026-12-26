@@ -8,7 +8,7 @@ conjugation in it. Where that stops is not always where the okurigana ends:
   駆けずり回る, 食べすぎる. The stem's own kana are the whole okurigana then.
 - The next word may begin like a conjugation, there being no space to say that it is another one:
   the ま of 駆けまわる is also that of 駆けます, the な of 食べながら that of 食べない, and the くな of
-  高くなる that of 高くない.
+  高くなる that of 高くない. It may even complete one: 行くな is a form of 行く, but not in 行くなら.
 - The table lists each ending once and not the endings that go on it in turn, of which there is no
   end: 行きたい but not 行きたくない, 行かれる but not 行かれなかった.
 
@@ -54,6 +54,11 @@ UNFINISHED_INFLECTIONS = (
     Inflection.irrealis_reru,
     Inflection.irrealis_special,
 )
+
+# What is no past tense though MeCab has it as one, by what comes after the た: 食べたかったら is 食べた,
+# か and the ったら of お前ったら to it, and 食べられたいもの is 食べられた, いも (potato) and の. The number is how
+# much of that is of the conjugation.
+MISTAKEN_PAST_TENSES = {"かったら": len("かったら"), "いもの": len("い")}
 
 
 class Conjugation(NamedTuple):
@@ -144,10 +149,14 @@ def conjugation_by_mecab(stem: str, kana_text: str, okuri_dict: dict) -> Conjuga
     end = next_word_end = len(last.word) - len(stem)
     for token in tokens[1:]:
         next_word_end = end + len(token.word)
-        if last.word == "た" and kana_text.startswith("かったら", end):
-            # MeCab has 食べたかったら as 食べた, か and the ったら of お前ったら
-            end += len("かったら")
-            return Conjugation(end, True, end)
+        if last.word == "た":
+            for following, ending_length in MISTAKEN_PAST_TENSES.items():
+                if kana_text.startswith(following, end):
+                    return Conjugation(end + ending_length, True, next_word_end)
+        if last.inflection_type == Inflection.dictionary_form and token.headword == "なる":
+            # 行くなって is what somebody said, 行くな and って, though MeCab has the て-form of なる there.
+            # That can't be, なる doesn't go on the dictionary form of a verb
+            return Conjugation(end + len("な"), True, next_word_end)
         if token.headword == ("でる" if voices_te(last) else "てる"):
             # いる on a て, which is where the okurigana ends as it does in 食べている
             return Conjugation(end + 1, True, next_word_end)
@@ -176,8 +185,9 @@ def end_of_okurigana(
     - The conjugation, or the end of it. It goes on to where MeCab has it end (行きた|くない,
       行かれな|かった, 食べ|りゃ), which may be right there (食べられ|そう).
     - The end of some other word. The walk is left at that (食べな|よ).
-    - The inside of another word. A walk that was through with a conjugation is left at that. One
-      that was part-way through has run on into the word, and what comes before it is okurigana.
+    - The inside of another word. The walk has run on into it, and what comes before it is okurigana.
+      That is so even when the walk was through with a conjugation: 行くな is one, but 行くなら is 行く
+      and なら, and 行ったらしい is 行った and らしい.
     - The inside of a word that the kanji is part of too, or one that starts right after the kanji.
       MeCab may know the compound whole (飛びたつ, 古くさい) or not know the word at all (抔いなよ),
       so it doesn't say where the first word ends. An adjective is compounded by its bare stem, so
@@ -202,10 +212,15 @@ def end_of_okurigana(
     ) or conjugation_by_mecab(f"{kanji_reading.split('.')[0]}{okuri_stem}", kana_text, nodes[0])
     if conjugation and conjugation.length >= walked:
         return conjugation.length, conjugation.is_whole
+    if (
+        conjugation
+        and conjugation.is_whole
+        and conjugation.next_word_end > walked
+        and (conjugation.length or part_of_speech in ICHIDAN_PARTS_OF_SPEECH)
+    ):
+        return conjugation.length, True
     if nodes[-1].get("is_last"):
         return walked, True
-    if conjugation and conjugation.is_whole and conjugation.next_word_end > walked:
-        return conjugation.length, True
 
     prefix = f"{kanji}{okuri_stem}"
     text = f"{prefix}{kana_text}"

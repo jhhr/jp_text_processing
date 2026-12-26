@@ -4930,6 +4930,30 @@ CASES = [
         id="a conjugation goes on past the endings that the table lists",
     ),
     pytest.param(
+        # くな and ったら are conjugations as well, as うな is at the end
+        None,
+        "行[い]くなら 雨[あめ]が 降[ふ]ったらしいと 言[い]うな",
+        True,
+        {
+            "furigana": " 行[い]くなら 雨[あめ]が 降[ふ]ったらしいと 言[い]うな",
+            "furikanji": " い[行]くなら あめ[雨]が ふ[降]ったらしいと い[言]うな",
+            "kana_only": "いくなら あめが ふったらしいと いうな",
+            "furigana split": "<kun> 行[い]</kun><oku>く</oku>なら<kun> 雨[あめ]</kun>が<kun> 降[ふ]</kun>"
+            "<oku>った</oku>らしいと<kun> 言[い]</kun><oku>うな</oku>",
+            "furigana merged": "<kun> 行[い]</kun><oku>く</oku>なら<kun> 雨[あめ]</kun>が<kun> 降[ふ]</kun>"
+            "<oku>った</oku>らしいと<kun> 言[い]</kun><oku>うな</oku>",
+            "furikanji split": "<kun> い[行]</kun><oku>く</oku>なら<kun> あめ[雨]</kun>が<kun> ふ[降]</kun>"
+            "<oku>った</oku>らしいと<kun> い[言]</kun><oku>うな</oku>",
+            "furikanji merged": "<kun> い[行]</kun><oku>く</oku>なら<kun> あめ[雨]</kun>が<kun> ふ[降]</kun>"
+            "<oku>った</oku>らしいと<kun> い[言]</kun><oku>うな</oku>",
+            "kana_only split": "<kun>い</kun><oku>く</oku>なら <kun>あめ</kun>が <kun>ふ</kun>"
+            "<oku>った</oku>らしいと <kun>い</kun><oku>うな</oku>",
+            "kana_only merged": "<kun>い</kun><oku>く</oku>なら <kun>あめ</kun>が <kun>ふ</kun>"
+            "<oku>った</oku>らしいと <kun>い</kun><oku>うな</oku>",
+        },
+        id="a whole conjugation that is only the start of the next word is not okurigana",
+    ),
+    pytest.param(
         # られた is no more than the start of られたい to the table, but 考え[かんがえ] is a noun as well
         "考",
         "考[かんが]えられた 事[こと]",
