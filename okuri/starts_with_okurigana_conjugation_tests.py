@@ -236,6 +236,86 @@ CASES = [
         ("い", "なよ", "full_okuri", "v5u"),
         id="抔[すく]う + いなよ",
     ),
+    # The table has the start of these conjugations, MeCab the rest
+    pytest.param(
+        "きたくないと",
+        "く",
+        "行",
+        "い",
+        ("きたくない", "と", "full_okuri", "v5k-s"),
+        id="行[い]く + きたくないと",
+    ),
+    pytest.param(
+        "かれなかったから",
+        "く",
+        "行",
+        "い",
+        ("かれなかった", "から", "full_okuri", "v5k-s"),
+        id="行[い]く + かれなかったから",
+    ),
+    pytest.param(
+        # MeCab has this one as 食べた, か and ったら
+        "たかったら",
+        "べる",
+        "食",
+        "た",
+        ("たかったら", "", "full_okuri", "v1"),
+        id="食[た]べる + たかったら",
+    ),
+    pytest.param(
+        # but not this one, which is 食べた and から
+        "たから",
+        "べる",
+        "食",
+        "た",
+        ("た", "から", "full_okuri", "v1"),
+        id="食[た]べる + たから",
+    ),
+    pytest.param(
+        # 行ける is a verb of its own to MeCab, and one of 行く's conjugations here
+        "ければいい",
+        "く",
+        "行",
+        "い",
+        ("ければ", "いい", "full_okuri", "v5k-s"),
+        id="行[い]く + ければいい",
+    ),
+    pytest.param(
+        # the okurigana ends at the て, as it does in 食べられている
+        "られてる",
+        "べる",
+        "食",
+        "た",
+        ("られて", "る", "full_okuri", "v1"),
+        id="食[た]べる + られてる",
+    ),
+    pytest.param(
+        # 食べられる is an ichidan verb, whose bare stem is a form
+        "られそう",
+        "べる",
+        "食",
+        "た",
+        ("られ", "そう", "full_okuri", "v1"),
+        id="食[た]べる + られそう",
+    ),
+    pytest.param(
+        # MeCab doesn't know 淹, but it does know いれる
+        "たくない",
+        "れる",
+        "淹",
+        "い",
+        ("たくない", "", "full_okuri", "v1"),
+        id="淹[い]れる + たくない",
+    ),
+    pytest.param(
+        # ない is an ending on a verb, but nothing goes on たら
+        "ったらなかった",
+        "う",
+        "言",
+        "い",
+        ("ったら", "なかった", "full_okuri", "v5u"),
+        id="言[い]う + ったらなかった",
+    ),
     # partial okuri tests
     pytest.param(
         # 聞[き]い is only the start of 聞[き]いて/聞[き]いた, the text ends mid-conjugation
@@ -255,31 +335,14 @@ CASES = [
         ("い", "た", "partial_okuri", "v5g"),
         id="泳[およ]ぐ + いた",
     ),
-    # The walk stopped part-way, but in no other word: these are conjugations not in the table
     pytest.param(
-        "られそう",
-        "べる",
-        "食",
-        "た",
-        ("られ", "そう", "partial_okuri", "v1"),
-        id="食[た]べる + られそう",
-    ),
-    pytest.param(
+        # The walk stopped part-way, but in no other word. な is a particle to MeCab
         "なよ",
         "べる",
         "食",
         "た",
         ("な", "よ", "partial_okuri", "v1"),
         id="食[た]べる + なよ",
-    ),
-    pytest.param(
-        # たく is an auxiliary to MeCab. きたくない would be right, but the table has no more than たい
-        "きたくない",
-        "く",
-        "行",
-        "い",
-        ("きた", "くない", "partial_okuri", "v5k-s"),
-        id="行[い]く + きたくない",
     ),
     # empty okuri tests
     pytest.param(

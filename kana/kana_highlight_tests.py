@@ -4906,6 +4906,48 @@ CASES = [
         id="the next word is not okurigana though it begins like a conjugation",
     ),
     pytest.param(
+        # きたい, われる and たい are in the table, but not what goes on them
+        None,
+        "行[い]きたくないけど 誘[さそ]われなかったら 食[た]べたかった",
+        True,
+        {
+            "furigana": " 行[い]きたくないけど 誘[さそ]われなかったら 食[た]べたかった",
+            "furikanji": " い[行]きたくないけど さそ[誘]われなかったら た[食]べたかった",
+            "kana_only": "いきたくないけど さそわれなかったら たべたかった",
+            "furigana split": "<kun> 行[い]</kun><oku>きたくない</oku>けど<kun> 誘[さそ]</kun><oku>われなかったら</oku>"
+            "<kun> 食[た]</kun><oku>べたかった</oku>",
+            "furigana merged": "<kun> 行[い]</kun><oku>きたくない</oku>けど<kun> 誘[さそ]</kun><oku>われなかったら</oku>"
+            "<kun> 食[た]</kun><oku>べたかった</oku>",
+            "furikanji split": "<kun> い[行]</kun><oku>きたくない</oku>けど<kun> さそ[誘]</kun><oku>われなかったら</oku>"
+            "<kun> た[食]</kun><oku>べたかった</oku>",
+            "furikanji merged": "<kun> い[行]</kun><oku>きたくない</oku>けど<kun> さそ[誘]</kun>"
+            "<oku>われなかったら</oku><kun> た[食]</kun><oku>べたかった</oku>",
+            "kana_only split": "<kun>い</kun><oku>きたくない</oku>けど <kun>さそ</kun><oku>われなかったら</oku> "
+            "<kun>た</kun><oku>べたかった</oku>",
+            "kana_only merged": "<kun>い</kun><oku>きたくない</oku>けど <kun>さそ</kun><oku>われなかったら</oku> "
+            "<kun>た</kun><oku>べたかった</oku>",
+        },
+        id="a conjugation goes on past the endings that the table lists",
+    ),
+    pytest.param(
+        # られた is no more than the start of られたい to the table, but 考え[かんがえ] is a noun as well
+        "考",
+        "考[かんが]えられた 事[こと]",
+        True,
+        {
+            "furigana": "<b> 考[かんが]えられた</b> 事[こと]",
+            "furikanji": "<b> かんが[考]えられた</b> こと[事]",
+            "kana_only": "<b>かんがえられた</b> こと",
+            "furigana split": "<b><kun> 考[かんが]</kun><oku>えられた</oku></b><kun> 事[こと]</kun>",
+            "furigana merged": "<b><kun> 考[かんが]</kun><oku>えられた</oku></b><kun> 事[こと]</kun>",
+            "furikanji split": "<b><kun> かんが[考]</kun><oku>えられた</oku></b><kun> こと[事]</kun>",
+            "furikanji merged": "<b><kun> かんが[考]</kun><oku>えられた</oku></b><kun> こと[事]</kun>",
+            "kana_only split": "<b><kun>かんが</kun><oku>えられた</oku></b> <kun>こと</kun>",
+            "kana_only merged": "<b><kun>かんが</kun><oku>えられた</oku></b> <kun>こと</kun>",
+        },
+        id="a verb that is whole by its endings wins over the noun with its stem",
+    ),
+    pytest.param(
         "不",
         # The shorter onyomi フ should be matched instead of フツ
         "不都合[ふつごう]",
