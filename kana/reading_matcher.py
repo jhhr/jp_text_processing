@@ -14,7 +14,7 @@ from ..kanji.all_kanji_data import KanjiData, all_kanji_data
 from ..mecab_controller.kana_conv import to_hiragana
 from ..okuri.check_okurigana_for_inflection import check_okurigana_for_inflection
 from ..okuri.get_conjugated_okuri_with_mecab import get_conjugated_okuri_with_mecab
-from ..okuri.okurigana_dict import get_verb_noun_form_okuri
+from ..okuri.okurigana_dict import KURU_KANJI, KURU_STEMS, get_verb_noun_form_okuri
 from ..regex.rendaku import RENDAKU_CONVERSION_DICT_HIRAGANA
 from ..utils.logger import package_logger as logger
 from .mora_splitter import long_vowel_variants
@@ -158,6 +158,14 @@ def check_reading_match(
     return "", "none"
 
 
+# 出来る, also in its old spelling, and the nouns that end in it like 上出来
+DEKIRU_WORDS = ("出来", "出來")
+
+# What is 来た with something after it, though 来[き]たる and 来[き]たす have such conjugations: 来たって,
+# 来たらすぐ, 来たそうだ. Those two are not used in them
+NOT_KITARU_OR_KITASU = ("たっ", "たらす", "たそう")
+
+
 def match_onyomi_to_mora(
     kanji: str,
     word: str,
@@ -230,6 +238,7 @@ def match_onyomi_to_mora(
 
 def match_kunyomi_to_mora(
     kanji: str,
+    word: str,
     mora_sequence: str,
     kanji_data: KanjiData,
     maybe_okuri: str,
@@ -243,6 +252,7 @@ def match_kunyomi_to_mora(
     The dict_form field preserves the original reading with okurigana marker.
 
     :param kanji: The kanji character to match
+    :param word: The full word containing the kanji, needed to tell 出来る from 来る
     :param mora_sequence: Joined mora string to match against
     :param kanji_data: Dictionary containing onyomi/kunyomi data for this kanji
     :param maybe_okuri: The kana following the word (used for last kanji okurigana extraction)
@@ -293,8 +303,38 @@ def match_kunyomi_to_mora(
             match_info["rest_kana"] = res.rest_kana
         return match_info
 
+    # 出来る is an ichidan verb, not a conjugation of 来る, and has to be looked up as the whole word
+    if is_last_kanji and maybe_okuri and mora_sequence == "き" and word.endswith(DEKIRU_WORDS):
+        res = check_okurigana_for_inflection(
+            reading_okurigana="る",
+            reading="でき.る",
+            maybe_okuri=maybe_okuri,
+            kanji_to_match=word[-2:],
+            part_of_speech="v1",
+        )
+        logger.debug("match_kunyomi_to_mora - 出来る okurigana check result: %s", res)
+        # 出来 is a noun as much as it is the verb's stem. The な of 不出来な is the start of ない but
+        # no whole form, and 出来たて is a noun with たて
+        is_verb = res.result == "full_okuri" and not maybe_okuri.startswith("たて")
+        return ReadingMatchInfo(
+            reading=mora_sequence,
+            dict_form="く.る",
+            match_type="kunyomi",
+            reading_variant="plain",
+            matched_mora=mora_sequence,
+            kanji=kanji,
+            okurigana=res.okurigana if is_verb else "",
+            rest_kana=res.rest_kana if is_verb else maybe_okuri,
+        )
+
     # Parse kunyomi readings
     kunyomi_readings = [r.strip() for r in kunyomi.split("、")]
+    if kanji in KURU_KANJI and is_last_kanji and maybe_okuri:
+        if maybe_okuri.startswith(NOT_KITARU_OR_KITASU):
+            kunyomi_readings = [r for r in kunyomi_readings if r not in ("き.たる", "き.たす")]
+        # 来[き]て and 来[こ]ない are of 来[く]る, so what comes after them is okurigana of its. They go
+        # last, for 来[き]たる and 来[き]たす to come first where they are as good a match
+        kunyomi_readings.extend(f"{stem}.る" for stem in KURU_STEMS)
 
     # When okurigana is present, prefer readings whose okurigana marker best matches the remaining
     # kana. Collect candidates and pick best.
@@ -473,6 +513,7 @@ def match_reading_to_mora(
         # When okurigana is present, check both
         kunyomi_match = match_kunyomi_to_mora(
             kanji,
+            word,
             mora_sequence,
             kanji_data,
             maybe_okuri,
@@ -493,6 +534,7 @@ def match_reading_to_mora(
 
         kunyomi_match = match_kunyomi_to_mora(
             kanji,
+            word,
             mora_sequence,
             kanji_data,
             maybe_okuri,

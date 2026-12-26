@@ -22,12 +22,13 @@ from typing import NamedTuple
 from ..all_types.main_types import OkuriResults, OkuriType, PartOfSpeech
 from ..mecab_controller.basic_types import Inflection, MecabParsedToken
 from ..mecab_controller.basic_types import PartOfSpeech as MecabPartOfSpeech
-from ..okuri.okurigana_dict import get_okuri_dict_for_okurigana
+from ..okuri.okurigana_dict import KURU_KANJI, get_okuri_dict_for_okurigana
 from ..utils.logger import package_logger as logger
 from .mecab_common import mecab
 
-# The parts of speech whose stem is a form by itself, the one that other words are joined on to
-ICHIDAN_PARTS_OF_SPEECH: tuple[PartOfSpeech, ...] = ("v1", "v1-s")
+# The parts of speech whose stem is a form by itself, the one that other words are joined on to: the
+# ichidan verbs, and 来る with its 来[き]
+BARE_STEM_PARTS_OF_SPEECH: tuple[PartOfSpeech, ...] = ("v1", "v1-s", "vk")
 
 
 # What MeCab makes of a conjugation's endings, by headword: the words that can go on a verb or an
@@ -132,16 +133,18 @@ def conjugation_by_mecab(stem: str, kana_text: str, okuri_dict: dict) -> Conjuga
     """
     text = f"{stem}{kana_text}"
     tokens = mecab.translate(text)
-    if (
-        not tokens
-        or not tokens[0].headword.startswith(stem)
-        or "".join(token.word for token in tokens) != text
-    ):
+    if "".join(token.word for token in tokens) != text:
+        return None
+    headword = tokens[0].headword
+    if headword == "来す" and text.startswith("来させ") and "る" in okuri_dict:
+        # MeCab has 来させる as the causative of 来す. That is right for 来[きた]させる, but this is 来[こ]させる
+        headword = "来る"
+    if not headword.startswith(stem):
         return None
     # MeCab gives a potential verb as a word of its own, so 行けれ is one of 行く too for having the
     # headword 行ける among its conjugations
     node = okuri_dict
-    for char in tokens[0].headword[len(stem) :]:
+    for char in headword[len(stem) :]:
         node = node.get(char, {})
     if not node.get("is_last"):
         return None
@@ -155,12 +158,14 @@ def conjugation_by_mecab(stem: str, kana_text: str, okuri_dict: dict) -> Conjuga
                     return Conjugation(end + ending_length, True, next_word_end)
         if (
             token.headword == "なる"
-            and last.part_of_speech == MecabPartOfSpeech.verb
-            and last.inflection_type == Inflection.dictionary_form
+            and last.part_of_speech
+            in (MecabPartOfSpeech.verb, MecabPartOfSpeech.adnominal_adjective)
+            and last.word == last.headword
         ):
             # 行くなって is what somebody said, 行くな and って, though MeCab has the て-form of なる there.
             # That can't be, なる doesn't go on the dictionary form of a verb. It has the same for
-            # 高いなって and 行ったなって, but the な in those is no ending, only a verb is forbidden
+            # 高いなって and 行ったなって, but the な in those is no ending, only a verb is forbidden. 来る
+            # is an adnominal to it there
             return Conjugation(end + len("な"), True, next_word_end)
         if token.headword == ("でる" if voices_te(last) else "てる"):
             # いる on a て, which is where the okurigana ends as it does in 食べている
@@ -210,6 +215,10 @@ def end_of_okurigana(
         that is a whole conjugation by MeCab
     """
     walked = len(nodes) - 1
+    if part_of_speech == "vk":
+        # The old kanji for 来る are unknown to MeCab, and it can't be found by its reading as other
+        # verbs are, for the stem of that not being the one of the dictionary form
+        kanji = KURU_KANJI[0]
     okuri_stem = kanji_okurigana[:-1]
     # MeCab may not know the word by its kanji (淹れる), but it does by its reading then
     conjugation = conjugation_by_mecab(
@@ -221,7 +230,7 @@ def end_of_okurigana(
         conjugation
         and conjugation.is_whole
         and conjugation.next_word_end > walked
-        and (conjugation.length or part_of_speech in ICHIDAN_PARTS_OF_SPEECH)
+        and (conjugation.length or part_of_speech in BARE_STEM_PARTS_OF_SPEECH)
     ):
         return conjugation.length, True
     if nodes[-1].get("is_last"):
@@ -251,7 +260,7 @@ def end_of_okurigana(
             return length, False
     # No form on the way, so either the bare stem is one, or the kanji is a word that isn't this
     # verb at all (歌[うた]おしえて), or there's nothing better to go by than the walk
-    if part_of_speech in ICHIDAN_PARTS_OF_SPEECH or token_start == len(prefix):
+    if part_of_speech in BARE_STEM_PARTS_OF_SPEECH or token_start == len(prefix):
         return 0, False
     return walked, False
 
@@ -300,7 +309,7 @@ def starts_with_okurigana_conjugation(
     # An i-adjective's stem stands bare even with no okurigana in it. An ichidan verb's only makes
     # for okurigana when it has some: 見方 is 見 and かた, with nothing of 見る written in kana
     bare_stem_is_okurigana = bool(okuri_dict.get("")) or (
-        len(kanji_okurigana) > 1 and part_of_speech_for_okuri in ICHIDAN_PARTS_OF_SPEECH
+        len(kanji_okurigana) > 1 and part_of_speech_for_okuri in BARE_STEM_PARTS_OF_SPEECH
     )
 
     # Walk the dict for as long as the text goes on as a conjugation, nodes[n] being where the
@@ -314,7 +323,7 @@ def starts_with_okurigana_conjugation(
     is_whole = bool(nodes[-1].get("is_last"))
     # An ichidan verb is on its stem before the walk begins, any other word has yet to get to a form
     if (okuri_len < len(kana_text) or not is_whole) and (
-        okuri_len or part_of_speech_for_okuri in ICHIDAN_PARTS_OF_SPEECH
+        okuri_len or part_of_speech_for_okuri in BARE_STEM_PARTS_OF_SPEECH
     ):
         okuri_len, is_whole = end_of_okurigana(
             kana_text, nodes, kanji, kanji_okurigana, kanji_reading, part_of_speech_for_okuri

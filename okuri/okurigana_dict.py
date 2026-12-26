@@ -206,6 +206,13 @@ def get_verb_noun_form_okuri(dict_form_verb_okuri: str, kanji: str, kanji_readin
     return ""
 
 
+# 来る and the old ways to write it, which mecab doesn't know
+KURU_KANJI = ("来", "來", "徠")
+# The stems of 来る, by the form: 来[く]る, 来[き]ます, 来[こ]ない. The kanji data only has the first with
+# the okurigana marked
+KURU_STEMS = ("く", "き", "こ")
+
+
 def is_exception(exceptions: dict[str, str], reading: str, kanji: str) -> bool:
     """
     Whether one of the two dicts of misleadingly written verbs has a verb.
@@ -229,8 +236,8 @@ def get_part_of_speech(
     :param okurigana: Always required.
     :param kanji: Required for identifying special irregular verbs.
     :param kanji_reading: The reading of the kanji, with or without the okurigana after a "." as in
-        the kanji data. Required for the vs-s special case, and for telling ichidan and godan verbs
-        apart where the okurigana doesn't.
+        the kanji data. Required for the vs-s special case, for 来る, and for telling ichidan and
+        godan verbs apart where the okurigana doesn't.
     :return: part of speech key for POSSIBLE_OKURIGANA_PROGRESSION_DICT
         None if no part of speech key was found.
     """
@@ -243,6 +250,9 @@ def get_part_of_speech(
         return "v5k-s"
     if kanji == "為" and okurigana == "る":
         return "vs-i"
+    # Not by the kanji alone, 来[きた]る is a godan verb
+    if kanji in KURU_KANJI and okurigana == "る" and kanji_reading.split(".")[0] in KURU_STEMS:
+        return "vk"
     if kanji == "呉" and okurigana == "れる":
         return "v1-s"
     # Note: part of 有る's conjugations would actually use the kanji 無,

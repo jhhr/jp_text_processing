@@ -4996,6 +4996,81 @@ CASES = [
         id="an ichidan verb with nothing but る after the kanji conjugates as one",
     ),
     pytest.param(
+        "来",
+        "来[こ]ない 人[ひと]と 来[き]て 来[く]れば",
+        True,
+        {
+            "furigana": "<b> 来[こ]ない</b> 人[ひと]と<b> 来[き]て</b><b> 来[く]れば</b>",
+            "furikanji": "<b> こ[来]ない</b> ひと[人]と<b> き[来]て</b><b> く[来]れば</b>",
+            "kana_only": "<b>こない</b> ひとと <b>きて</b> <b>くれば</b>",
+            "furigana split": "<b><kun> 来[こ]</kun><oku>ない</oku></b><kun> 人[ひと]</kun>と"
+            "<b><kun> 来[き]</kun><oku>て</oku></b><b><kun> 来[く]</kun><oku>れば</oku></b>",
+            "furigana merged": "<b><kun> 来[こ]</kun><oku>ない</oku></b><kun> 人[ひと]</kun>と"
+            "<b><kun> 来[き]</kun><oku>て</oku></b><b><kun> 来[く]</kun><oku>れば</oku></b>",
+            "furikanji split": "<b><kun> こ[来]</kun><oku>ない</oku></b><kun> ひと[人]</kun>と"
+            "<b><kun> き[来]</kun><oku>て</oku></b><b><kun> く[来]</kun><oku>れば</oku></b>",
+            "furikanji merged": "<b><kun> こ[来]</kun><oku>ない</oku></b><kun> ひと[人]</kun>と"
+            "<b><kun> き[来]</kun><oku>て</oku></b><b><kun> く[来]</kun><oku>れば</oku></b>",
+            "kana_only split": "<b><kun>こ</kun><oku>ない</oku></b> <kun>ひと</kun>と <b><kun>き</kun>"
+            "<oku>て</oku></b> <b><kun>く</kun><oku>れば</oku></b>",
+            "kana_only merged": "<b><kun>こ</kun><oku>ない</oku></b> <kun>ひと</kun>と <b><kun>き</kun>"
+            "<oku>て</oku></b> <b><kun>く</kun><oku>れば</oku></b>",
+        },
+        id="来る has okurigana in every form, whichever way its stem is read",
+    ),
+    pytest.param(
+        # 来た and って, 来[き]たす, and 来[きた]る
+        None,
+        "来[き]たって 支障[ししょう]を 来[き]たした 春[はる] 来[きた]る",
+        True,
+        {
+            "furigana": " 来[き]たって 支障[シショウ]を 来[き]たした 春[はる] 来[きた]る",
+            "furikanji": " き[来]たって シショウ[支障]を き[来]たした はる[春] きた[来]る",
+            "kana_only": "きたって シショウを きたした はる きたる",
+            "furigana split": "<kun> 来[き]</kun><oku>た</oku>って<on> 支[シ]</on><on> 障[ショウ]</on>を"
+            "<kun> 来[き]</kun><oku>たした</oku><kun> 春[はる]</kun><kun> 来[きた]</kun><oku>る</oku>",
+            "furigana merged": "<kun> 来[き]</kun><oku>た</oku>って<on> 支障[シショウ]</on>を<kun> 来[き]</kun>"
+            "<oku>たした</oku><kun> 春[はる]</kun><kun> 来[きた]</kun><oku>る</oku>",
+            "furikanji split": "<kun> き[来]</kun><oku>た</oku>って<on> シ[支]</on><on> ショウ[障]</on>を"
+            "<kun> き[来]</kun><oku>たした</oku><kun> はる[春]</kun><kun> きた[来]</kun><oku>る</oku>",
+            "furikanji merged": "<kun> き[来]</kun><oku>た</oku>って<on> シショウ[支障]</on>を<kun> き[来]</kun>"
+            "<oku>たした</oku><kun> はる[春]</kun><kun> きた[来]</kun><oku>る</oku>",
+            "kana_only split": "<kun>き</kun><oku>た</oku>って <on>シ</on><on>ショウ</on>を <kun>き</kun>"
+            "<oku>たした</oku> <kun>はる</kun> <kun>きた</kun><oku>る</oku>",
+            "kana_only merged": "<kun>き</kun><oku>た</oku>って <on>シショウ</on>を <kun>き</kun>"
+            "<oku>たした</oku> <kun>はる</kun> <kun>きた</kun><oku>る</oku>",
+        },
+        id="来る is told from the other verbs written with 来",
+    ),
+    pytest.param(
+        # the な of 不出来な is also the start of ない
+        "出",
+        "出来[でき]ないなら 出来[でき]たし 不出来[ふでき]な",
+        True,
+        {
+            "furigana": "<b> 出[で]</b> 来[き]ないなら<b> 出[で]</b> 来[き]たし 不[フ]<b> 出[で]</b> 来[き]な",
+            "furikanji": "<b> で[出]</b> き[来]ないなら<b> で[出]</b> き[来]たし フ[不]<b> で[出]</b> き[来]な",
+            "kana_only": "<b>で</b>きないなら <b>で</b>きたし フ<b>で</b>きな",
+            "furigana split": "<b><kun> 出[で]</kun></b><kun> 来[き]</kun><oku>ない</oku>なら"
+            "<b><kun> 出[で]</kun></b><kun> 来[き]</kun><oku>た</oku>し<on> 不[フ]</on>"
+            "<b><kun> 出[で]</kun></b><kun> 来[き]</kun>な",
+            "furigana merged": "<b><kun> 出[で]</kun></b><kun> 来[き]</kun><oku>ない</oku>なら"
+            "<b><kun> 出[で]</kun></b><kun> 来[き]</kun><oku>た</oku>し<on> 不[フ]</on>"
+            "<b><kun> 出[で]</kun></b><kun> 来[き]</kun>な",
+            "furikanji split": "<b><kun> で[出]</kun></b><kun> き[来]</kun><oku>ない</oku>なら"
+            "<b><kun> で[出]</kun></b><kun> き[来]</kun><oku>た</oku>し<on> フ[不]</on>"
+            "<b><kun> で[出]</kun></b><kun> き[来]</kun>な",
+            "furikanji merged": "<b><kun> で[出]</kun></b><kun> き[来]</kun><oku>ない</oku>なら"
+            "<b><kun> で[出]</kun></b><kun> き[来]</kun><oku>た</oku>し<on> フ[不]</on>"
+            "<b><kun> で[出]</kun></b><kun> き[来]</kun>な",
+            "kana_only split": "<b><kun>で</kun></b><kun>き</kun><oku>ない</oku>なら <b><kun>で</kun></b>"
+            "<kun>き</kun><oku>た</oku>し <on>フ</on><b><kun>で</kun></b><kun>き</kun>な",
+            "kana_only merged": "<b><kun>で</kun></b><kun>き</kun><oku>ない</oku>なら <b><kun>で</kun></b>"
+            "<kun>き</kun><oku>た</oku>し <on>フ</on><b><kun>で</kun></b><kun>き</kun>な",
+        },
+        id="出来る has okurigana as the verb, and none as the noun",
+    ),
+    pytest.param(
         # られた is no more than the start of られたい to the table, but 考え[かんがえ] is a noun as well
         "考",
         "考[かんが]えられた 事[こと]",

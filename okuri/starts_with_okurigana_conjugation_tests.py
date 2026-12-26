@@ -384,6 +384,51 @@ CASES = [
         ("かれたい", "もの", "full_okuri", "v5k-s"),
         id="行[い]く + かれたいもの",
     ),
+    # 来る, with the stem it has in the form
+    pytest.param(
+        "なかったら",
+        "る",
+        "来",
+        "こ",
+        ("なかったら", "", "full_okuri", "vk"),
+        id="来[こ]る + なかったら",
+    ),
+    pytest.param(
+        # 来させる is the causative of a verb 来す to MeCab
+        "させたら",
+        "る",
+        "来",
+        "こ",
+        ("させたら", "", "full_okuri", "vk"),
+        id="来[こ]る + させたら",
+    ),
+    pytest.param(
+        # which is what it is here
+        "させたくない",
+        "す",
+        "来",
+        "きた",
+        ("させたくない", "", "full_okuri", "v5s"),
+        id="来[きた]す + させたくない",
+    ),
+    pytest.param(
+        # 来る is an adnominal to MeCab before the なって it finds here
+        "るなって",
+        "る",
+        "来",
+        "く",
+        ("るな", "って", "full_okuri", "vk"),
+        id="来[く]る + るなって",
+    ),
+    pytest.param(
+        # MeCab doesn't know 來, and is asked about 来
+        "ませんか",
+        "る",
+        "來",
+        "き",
+        ("ません", "か", "full_okuri", "vk"),
+        id="來[き]る + ませんか",
+    ),
     # partial okuri tests
     pytest.param(
         # 聞[き]い is only the start of 聞[き]いて/聞[き]いた, the text ends mid-conjugation
@@ -450,6 +495,15 @@ CASES = [
         id="駆[か]ける + まわる",
     ),
     # no okuri tests
+    pytest.param(
+        # 来[き] is a bare stem as 見 is
+        "ながら",
+        "る",
+        "来",
+        "き",
+        ("", "ながら", "no_okuri", None),
+        id="来[き]る + ながら",
+    ),
     pytest.param(
         # 見る has no okurigana but its conjugation, so its bare stem has none to find; 見方 is
         # the noun 見 plus かた
