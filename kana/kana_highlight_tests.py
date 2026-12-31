@@ -4020,6 +4020,97 @@ CASES = [
         },
         id="a loanword is a kunyomi, and is read from katakana",
     ),
+    # A verb the data does not list for a stem that it does: the kanji was read all along, but its
+    # okurigana was left outside. The transitive of a pair is the one that tends to be missing.
+    pytest.param(
+        "",
+        "壁[かべ]に 凭[もた]せて 置[お]く",
+        False,
+        {
+            "kana_only": "かべに もたせて おく",
+            "furigana": " 壁[かべ]に 凭[もた]せて 置[お]く",
+            "furikanji": " かべ[壁]に もた[凭]せて お[置]く",
+            "kana_only split": "<kun>かべ</kun>に <kun>もた</kun><oku>せて</oku> <kun>お</kun><oku>く</oku>",
+            "furigana split": "<kun> 壁[かべ]</kun>に<kun> 凭[もた]</kun><oku>せて</oku><kun> 置[お]</kun><oku>く</oku>",
+            "furikanji split": "<kun> かべ[壁]</kun>に<kun> もた[凭]</kun><oku>せて</oku><kun> お[置]</kun><oku>く</oku>",
+            "kana_only merged": "<kun>かべ</kun>に <kun>もた</kun><oku>せて</oku> <kun>お</kun><oku>く</oku>",
+            "furigana merged": "<kun> 壁[かべ]</kun>に<kun> 凭[もた]</kun><oku>せて</oku><kun> 置[お]</kun><oku>く</oku>",
+            "furikanji merged": "<kun> かべ[壁]</kun>に<kun> もた[凭]</kun><oku>せて</oku><kun> お[置]</kun><oku>く</oku>",
+        },
+        id="もたせる is a kunyomi of 凭 as もたれる is",
+    ),
+    pytest.param(
+        "",
+        "蹲[つくば]って 待[ま]つ",
+        False,
+        {
+            "kana_only": "つくばって まつ",
+            "furigana": " 蹲[つくば]って 待[ま]つ",
+            "furikanji": " つくば[蹲]って ま[待]つ",
+            "kana_only split": "<kun>つくば</kun><oku>って</oku> <kun>ま</kun><oku>つ</oku>",
+            "furigana split": "<kun> 蹲[つくば]</kun><oku>って</oku><kun> 待[ま]</kun><oku>つ</oku>",
+            "furikanji split": "<kun> つくば[蹲]</kun><oku>って</oku><kun> ま[待]</kun><oku>つ</oku>",
+            "kana_only merged": "<kun>つくば</kun><oku>って</oku> <kun>ま</kun><oku>つ</oku>",
+            "furigana merged": "<kun> 蹲[つくば]</kun><oku>って</oku><kun> 待[ま]</kun><oku>つ</oku>",
+            "furikanji merged": "<kun> つくば[蹲]</kun><oku>って</oku><kun> ま[待]</kun><oku>つ</oku>",
+        },
+        id="つくばる is a kunyomi of 蹲 as つくばう is",
+    ),
+    # It belongs to the word and is no particle, like the た of 新[あら]た.
+    pytest.param(
+        "",
+        "頑[かたく]なに",
+        False,
+        {
+            "kana_only": "かたくなに",
+            "furigana": " 頑[かたく]なに",
+            "furikanji": " かたく[頑]なに",
+            "kana_only split": "<kun>かたく</kun><oku>な</oku>に",
+            "furigana split": "<kun> 頑[かたく]</kun><oku>な</oku>に",
+            "furikanji split": "<kun> かたく[頑]</kun><oku>な</oku>に",
+            "kana_only merged": "<kun>かたく</kun><oku>な</oku>に",
+            "furigana merged": "<kun> 頑[かたく]</kun><oku>な</oku>に",
+            "furikanji merged": "<kun> かたく[頑]</kun><oku>な</oku>に",
+        },
+        id="the な of 頑な is okurigana",
+    ),
+    # An adverb that is a word only with its に, as 既[すで]に and 偏[ひとえ]に are.
+    pytest.param(
+        "",
+        "徐[おもむ]ろに 立[た]つ",
+        False,
+        {
+            "kana_only": "おもむろに たつ",
+            "furigana": " 徐[おもむ]ろに 立[た]つ",
+            "furikanji": " おもむ[徐]ろに た[立]つ",
+            "kana_only split": "<kun>おもむ</kun><oku>ろに</oku> <kun>た</kun><oku>つ</oku>",
+            "furigana split": "<kun> 徐[おもむ]</kun><oku>ろに</oku><kun> 立[た]</kun><oku>つ</oku>",
+            "furikanji split": "<kun> おもむ[徐]</kun><oku>ろに</oku><kun> た[立]</kun><oku>つ</oku>",
+            "kana_only merged": "<kun>おもむ</kun><oku>ろに</oku> <kun>た</kun><oku>つ</oku>",
+            "furigana merged": "<kun> 徐[おもむ]</kun><oku>ろに</oku><kun> 立[た]</kun><oku>つ</oku>",
+            "furikanji merged": "<kun> おもむ[徐]</kun><oku>ろに</oku><kun> た[立]</kun><oku>つ</oku>",
+        },
+        id="the に of 徐ろに is okurigana",
+    ),
+    # 花やぐ is met for 華やぐ, but the matcher would read the particle of 花や as the beginning of it.
+    # 息む, 黒む and 股がる are left out of the data for the same reason: 息も, 股が.
+    pytest.param(
+        "",
+        "花[はな]や 木[き]の",
+        False,
+        {
+            "kana_only": "はなや きの",
+            "furigana": " 花[はな]や 木[き]の",
+            "furikanji": " はな[花]や き[木]の",
+            "kana_only split": "<kun>はな</kun>や <kun>き</kun>の",
+            "furigana split": "<kun> 花[はな]</kun>や<kun> 木[き]</kun>の",
+            "furikanji split": "<kun> はな[花]</kun>や<kun> き[木]</kun>の",
+            "kana_only merged": "<kun>はな</kun>や <kun>き</kun>の",
+            "furigana merged": "<kun> 花[はな]</kun>や<kun> 木[き]</kun>の",
+            "furikanji merged": "<kun> はな[花]</kun>や<kun> き[木]</kun>の",
+        },
+        id="花やぐ is not a kunyomi of 花, for the や after the noun",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.

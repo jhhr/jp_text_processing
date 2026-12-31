@@ -84,6 +84,7 @@ GODAN_ENDINGS: dict[str, PartOfSpeech] = {
 # Where a reading is shared by verbs of both kinds the value names the kanji that are meant, elsewhere
 # it is empty and they all are.
 GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
+    "あぶら.ぎる": "",
     "いりま.じる": "",
     "か.じる": "",
     "こ.じる": "",
@@ -95,6 +96,7 @@ GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
     "ふ.ける": "耽酖",
     "ふ.せる": "臥",
     "ま.じる": "",
+    "も.ぎる": "",
     "も.じる": "",
     "よ.ぎる": "",
 }
@@ -114,6 +116,9 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "おい.る": "",
     "おち.る": "",
     "おびえ.る": "",
+    "おもいみ.る": "",
+    "おもんみ.る": "",
+    "かえりみ.る": "",
     "かさね.る": "",
     "かすめ.る": "",
     "かね.る": "",
@@ -124,8 +129,10 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "くい.る": "",
     "くれ.る": "",
     "こえ.る": "",
+    "こび.る": "",
     "こめ.る": "",
     "しい.る": "",
+    "しつけ.る": "",
     "すぎ.る": "",
     "すすめ.る": "",
     "すて.る": "",
@@ -146,6 +153,7 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "まね.る": "",
     "みち.る": "",
     "むせ.る": "",
+    "めしい.る": "",
     "もだえ.る": "",
     "もぬけ.る": "",
     "やせ.る": "",
