@@ -3982,6 +3982,25 @@ CASES = [
         },
         id="つまづく is a kunyomi of 躓 as つまずく is",
     ),
+    # 行く is conjugated as a class of its own for its 行[い]って, and has the noun form of any other
+    # godan verb all the same: 行先 is ゆき and さき, not ゆ and an unread きさき.
+    pytest.param(
+        "",
+        "行先[ゆきさき]の 宿[やど]",
+        False,
+        {
+            "kana_only": "ゆきさきの やど",
+            "furigana": " 行先[ゆきさき]の 宿[やど]",
+            "furikanji": " ゆきさき[行先]の やど[宿]",
+            "kana_only split": "<kun>ゆき</kun><kun>さき</kun>の <kun>やど</kun>",
+            "furigana split": "<kun> 行[ゆき]</kun><kun> 先[さき]</kun>の<kun> 宿[やど]</kun>",
+            "furikanji split": "<kun> ゆき[行]</kun><kun> さき[先]</kun>の<kun> やど[宿]</kun>",
+            "kana_only merged": "<kun>ゆきさき</kun>の <kun>やど</kun>",
+            "furigana merged": "<kun> 行先[ゆきさき]</kun>の<kun> 宿[やど]</kun>",
+            "furikanji merged": "<kun> ゆきさき[行先]</kun>の<kun> やど[宿]</kun>",
+        },
+        id="行く has a noun form for a compound to begin with",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.

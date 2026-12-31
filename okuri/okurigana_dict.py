@@ -179,11 +179,12 @@ def get_verb_noun_form_okuri(dict_form_verb_okuri: str, kanji: str, kanji_readin
     pos = get_part_of_speech(dict_form_verb_okuri, kanji, kanji_reading)
     if pos is None:
         return ""
-    # All the godan verbs, including special class 来る, 問う, 有る, 切る
+    # All the godan verbs, including special class 来る, 問う, 有る, 切る, 行く
     if pos in [
         "v5b",
         "v5g",
         "v5k",
+        "v5k-s",
         "v5m",
         "v5n",
         "v5r",
