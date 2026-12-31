@@ -4146,6 +4146,24 @@ CASES = [
         },
         id="サイ is an onyomi of 臍 as セイ is",
     ),
+    # 埵 is in no word but this and the names it is part of.
+    pytest.param(
+        "",
+        "薩埵[さった]",
+        False,
+        {
+            "kana_only": "さった",
+            "furigana": " 薩埵[さった]",
+            "furikanji": " さった[薩埵]",
+            "kana_only split": "<on>さっ</on><on>た</on>",
+            "furigana split": "<on> 薩[さっ]</on><on> 埵[た]</on>",
+            "furikanji split": "<on> さっ[薩]</on><on> た[埵]</on>",
+            "kana_only merged": "<on>さった</on>",
+            "furigana merged": "<on> 薩埵[さった]</on>",
+            "furikanji merged": "<on> さった[薩埵]</on>",
+        },
+        id="a kanji that only a word or two is written with has an entry",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.

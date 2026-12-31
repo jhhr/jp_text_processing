@@ -43946,5 +43946,497 @@
   "𮥶": {
     "kunyomi": "こうのとり",
     "onyomi": "カン(呉)"
+  },
+  "〇": {
+    "kunyomi": "まる、ぜろ",
+    "onyomi": "レイ"
+  },
+  "䘣": {
+    "kunyomi": "ふき",
+    "onyomi": ""
+  },
+  "仝": {
+    "kunyomi": "おな.じ、おな.じい、とも.に",
+    "onyomi": "ドウ(慣)、ズウ(呉)、トウ(漢)"
+  },
+  "佷": {
+    "kunyomi": "",
+    "onyomi": "コン"
+  },
+  "佾": {
+    "kunyomi": "",
+    "onyomi": "イツ"
+  },
+  "俏": {
+    "kunyomi": "やつ.す",
+    "onyomi": "ショウ"
+  },
+  "倘": {
+    "kunyomi": "",
+    "onyomi": "ショウ"
+  },
+  "倜": {
+    "kunyomi": "",
+    "onyomi": "テキ"
+  },
+  "偓": {
+    "kunyomi": "",
+    "onyomi": "アク"
+  },
+  "僄": {
+    "kunyomi": "",
+    "onyomi": "ヒョウ"
+  },
+  "儛": {
+    "kunyomi": "まい、ま.う",
+    "onyomi": "ブ"
+  },
+  "儞": {
+    "kunyomi": "おれ、なんじ",
+    "onyomi": "ジ"
+  },
+  "內": {
+    "kunyomi": "うち、い.る",
+    "onyomi": "ナイ(呉)、ダイ(漢)"
+  },
+  "刖": {
+    "kunyomi": "",
+    "onyomi": "ゲツ"
+  },
+  "剕": {
+    "kunyomi": "あしきり",
+    "onyomi": "ヒ"
+  },
+  "劓": {
+    "kunyomi": "はなきり",
+    "onyomi": "ギ"
+  },
+  "匜": {
+    "kunyomi": "はんぞう、はにぞう、はぞう、はそう",
+    "onyomi": "イ"
+  },
+  "卄": {
+    "kunyomi": "にじゅう",
+    "onyomi": "ニュウ(呉)、ジュウ(漢)"
+  },
+  "卌": {
+    "kunyomi": "よんじゅう、しじゅう、よそ",
+    "onyomi": "シュウ"
+  },
+  "卐": {
+    "kunyomi": "まんじ",
+    "onyomi": "マン(慣)、モン(呉)、バン(漢)"
+  },
+  "厓": {
+    "kunyomi": "がけ、きし、はて、かどだ.つ",
+    "onyomi": "ガイ(漢)、ゲ(呉)"
+  },
+  "厲": {
+    "kunyomi": "",
+    "onyomi": "レイ"
+  },
+  "厴": {
+    "kunyomi": "へた",
+    "onyomi": "エン"
+  },
+  "呍": {
+    "kunyomi": "",
+    "onyomi": "ウン"
+  },
+  "呦": {
+    "kunyomi": "",
+    "onyomi": "ヨウ、ユウ"
+  },
+  "唎": {
+    "kunyomi": "き.く",
+    "onyomi": "リ"
+  },
+  "唵": {
+    "kunyomi": "",
+    "onyomi": "オン、アン"
+  },
+  "啐": {
+    "kunyomi": "",
+    "onyomi": "ソツ、サイ"
+  },
+  "嗉": {
+    "kunyomi": "",
+    "onyomi": "ソ"
+  },
+  "嗑": {
+    "kunyomi": "",
+    "onyomi": "コウ"
+  },
+  "嘈": {
+    "kunyomi": "",
+    "onyomi": "ソウ"
+  },
+  "嘻": {
+    "kunyomi": "",
+    "onyomi": "キ"
+  },
+  "噁": {
+    "kunyomi": "",
+    "onyomi": "アク、オ"
+  },
+  "噯": {
+    "kunyomi": "おくび",
+    "onyomi": "アイ"
+  },
+  "嚬": {
+    "kunyomi": "ひそ.める",
+    "onyomi": "ヒン"
+  },
+  "圳": {
+    "kunyomi": "",
+    "onyomi": "セン"
+  },
+  "坅": {
+    "kunyomi": "あな",
+    "onyomi": "キン"
+  },
+  "坷": {
+    "kunyomi": "",
+    "onyomi": "カ"
+  },
+  "垜": {
+    "kunyomi": "あずち",
+    "onyomi": "ダ"
+  },
+  "埤": {
+    "kunyomi": "",
+    "onyomi": "ヒ"
+  },
+  "埦": {
+    "kunyomi": "",
+    "onyomi": "ワン"
+  },
+  "埵": {
+    "kunyomi": "",
+    "onyomi": "タ"
+  },
+  "塤": {
+    "kunyomi": "",
+    "onyomi": "ケン"
+  },
+  "塼": {
+    "kunyomi": "かわら",
+    "onyomi": "セン"
+  },
+  "墝": {
+    "kunyomi": "",
+    "onyomi": "コウ、ギョウ"
+  },
+  "墩": {
+    "kunyomi": "",
+    "onyomi": "トン"
+  },
+  "壎": {
+    "kunyomi": "",
+    "onyomi": "ケン"
+  },
+  "壒": {
+    "kunyomi": "",
+    "onyomi": "アイ"
+  },
+  "壔": {
+    "kunyomi": "",
+    "onyomi": "トウ"
+  },
+  "夔": {
+    "kunyomi": "",
+    "onyomi": "キ"
+  },
+  "夣": {
+    "kunyomi": "ゆめ、ゆめ.みる、くら.い",
+    "onyomi": "ム(呉)、ボウ(漢)"
+  },
+  "奶": {
+    "kunyomi": "ちち",
+    "onyomi": "ナイ"
+  },
+  "姤": {
+    "kunyomi": "",
+    "onyomi": "コウ"
+  },
+  "姧": {
+    "kunyomi": "かだ.む、かた.む",
+    "onyomi": "カン"
+  },
+  "媧": {
+    "kunyomi": "",
+    "onyomi": "カ"
+  },
+  "媳": {
+    "kunyomi": "よめ",
+    "onyomi": "セキ"
+  },
+  "孽": {
+    "kunyomi": "",
+    "onyomi": "ゲツ"
+  },
+  "巋": {
+    "kunyomi": "",
+    "onyomi": "キ"
+  },
+  "弈": {
+    "kunyomi": "",
+    "onyomi": "エキ"
+  },
+  "彔": {
+    "kunyomi": "",
+    "onyomi": "ロク"
+  },
+  "彽": {
+    "kunyomi": "",
+    "onyomi": "テイ"
+  },
+  "徉": {
+    "kunyomi": "",
+    "onyomi": "ヨウ"
+  },
+  "徜": {
+    "kunyomi": "",
+    "onyomi": "ショウ"
+  },
+  "徧": {
+    "kunyomi": "あまね.く",
+    "onyomi": "ヘン"
+  },
+  "悅": {
+    "kunyomi": "よろこ.ぶ、よろこ.ばす、よろこ.ばしい、よろこば.しい",
+    "onyomi": "エツ(漢)、エチ(呉)"
+  },
+  "拋": {
+    "kunyomi": "なげう.つ、な.げる、ほう.る、ほ.る",
+    "onyomi": "ホウ(漢)、ヒョウ(呉)"
+  },
+  "挵": {
+    "kunyomi": "せせ.る、せせり",
+    "onyomi": "ロウ"
+  },
+  "昻": {
+    "kunyomi": "あ.がる、たか.い、たか.ぶる、たか.まる、たか.める、たかぶ.る",
+    "onyomi": "コウ(慣)、ゴウ(呉)"
+  },
+  "椂": {
+    "kunyomi": "",
+    "onyomi": "ロク"
+  },
+  "櫧": {
+    "kunyomi": "かし",
+    "onyomi": "ショ"
+  },
+  "欙": {
+    "kunyomi": "かんじき",
+    "onyomi": ""
+  },
+  "欛": {
+    "kunyomi": "つか",
+    "onyomi": "ハ"
+  },
+  "殭": {
+    "kunyomi": "",
+    "onyomi": "キョウ"
+  },
+  "殮": {
+    "kunyomi": "",
+    "onyomi": "レン"
+  },
+  "氳": {
+    "kunyomi": "",
+    "onyomi": "ウン"
+  },
+  "汙": {
+    "kunyomi": "けが.す、けが.れる、けが.らわしい、けがら.わしい、よご.す、よご.れる、きたな.い、きた.ない、きたな.らしい",
+    "onyomi": "オ(漢)、ウ(呉)"
+  },
+  "泫": {
+    "kunyomi": "",
+    "onyomi": "ゲン、ケン"
+  },
+  "洄": {
+    "kunyomi": "",
+    "onyomi": "カイ"
+  },
+  "洹": {
+    "kunyomi": "",
+    "onyomi": "オン、カン、エン"
+  },
+  "涔": {
+    "kunyomi": "",
+    "onyomi": "シン"
+  },
+  "淸": {
+    "kunyomi": "きよ.い、きよ.まる、きよ.める、きよ.らか、きよ.ら、さや.か、す.む、けう.ら",
+    "onyomi": "セイ(漢)、ショウ(呉)、シン(唐)"
+  },
+  "湑": {
+    "kunyomi": "した.む、したみ",
+    "onyomi": "ショ"
+  },
+  "滊": {
+    "kunyomi": "",
+    "onyomi": "キ"
+  },
+  "漳": {
+    "kunyomi": "",
+    "onyomi": "ショウ"
+  },
+  "炷": {
+    "kunyomi": "た.く",
+    "onyomi": "シュ"
+  },
+  "烘": {
+    "kunyomi": "あぶ.る",
+    "onyomi": "コウ"
+  },
+  "焠": {
+    "kunyomi": "なま.す",
+    "onyomi": "サイ"
+  },
+  "焮": {
+    "kunyomi": "",
+    "onyomi": "キン"
+  },
+  "煆": {
+    "kunyomi": "",
+    "onyomi": "カ"
+  },
+  "煠": {
+    "kunyomi": "いた.める、いた.まる、ゆ.でる、う.でる",
+    "onyomi": "ヨウ"
+  },
+  "熅": {
+    "kunyomi": "いき.れる",
+    "onyomi": "ウン"
+  },
+  "熒": {
+    "kunyomi": "",
+    "onyomi": "ケイ"
+  },
+  "熳": {
+    "kunyomi": "",
+    "onyomi": "マン"
+  },
+  "牖": {
+    "kunyomi": "まど",
+    "onyomi": "ユウ"
+  },
+  "牸": {
+    "kunyomi": "めす",
+    "onyomi": "シ"
+  },
+  "犎": {
+    "kunyomi": "",
+    "onyomi": "ホウ"
+  },
+  "犛": {
+    "kunyomi": "",
+    "onyomi": "ボウ"
+  },
+  "犰": {
+    "kunyomi": "",
+    "onyomi": "キュウ"
+  },
+  "狳": {
+    "kunyomi": "",
+    "onyomi": "ヨ"
+  },
+  "猨": {
+    "kunyomi": "さる、ましら",
+    "onyomi": "エン"
+  },
+  "獐": {
+    "kunyomi": "のろ",
+    "onyomi": "ショウ"
+  },
+  "獬": {
+    "kunyomi": "",
+    "onyomi": "カイ"
+  },
+  "畵": {
+    "kunyomi": "えが.く、かく.する、かぎ.る、はかりごと、はか.る、え、か.く",
+    "onyomi": "ガ(呉)、エ(呉)、カイ(漢)、カク(漢)、ワク(呉)"
+  },
+  "疍": {
+    "kunyomi": "",
+    "onyomi": "タン"
+  },
+  "皻": {
+    "kunyomi": "",
+    "onyomi": "サ"
+  },
+  "蹳": {
+    "kunyomi": "",
+    "onyomi": "ハツ"
+  },
+  "邈": {
+    "kunyomi": "",
+    "onyomi": "バク"
+  },
+  "騈": {
+    "kunyomi": "なら.ぶ、なら.べる",
+    "onyomi": "ヘン(漢)、ベン(呉)"
+  },
+  "騸": {
+    "kunyomi": "",
+    "onyomi": "セン"
+  },
+  "髙": {
+    "kunyomi": "たか.い、たか、だか、たか.まる、たか.める、たか.ぶる",
+    "onyomi": "コウ(呉)"
+  },
+  "鶁": {
+    "kunyomi": "むくどり",
+    "onyomi": ""
+  },
+  "﨑": {
+    "kunyomi": "さき、さい、みさき",
+    "onyomi": "キ(呉)"
+  },
+  "𠏹": {
+    "kunyomi": "ほとけ",
+    "onyomi": ""
+  },
+  "𠮷": {
+    "kunyomi": "よし、よ.い",
+    "onyomi": "キチ(呉)、キツ(漢)"
+  },
+  "𢷡": {
+    "kunyomi": "",
+    "onyomi": "チャク"
+  },
+  "𣏕": {
+    "kunyomi": "こけら",
+    "onyomi": ""
+  },
+  "𣠽": {
+    "kunyomi": "つか",
+    "onyomi": "ハ"
+  },
+  "𥶡": {
+    "kunyomi": "たが",
+    "onyomi": ""
+  },
+  "𦜝": {
+    "kunyomi": "へそ、ほぞ",
+    "onyomi": "セイ(漢)、ザイ(呉)、サイ"
+  },
+  "𧐐": {
+    "kunyomi": "かわげら",
+    "onyomi": ""
+  },
+  "𨫤": {
+    "kunyomi": "ひ",
+    "onyomi": ""
+  },
+  "𩻛": {
+    "kunyomi": "めいただき",
+    "onyomi": "シン"
+  },
+  "𬵪": {
+    "kunyomi": "あおさば",
+    "onyomi": ""
   }
 }
