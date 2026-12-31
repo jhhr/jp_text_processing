@@ -4001,6 +4001,25 @@ CASES = [
         },
         id="行く has a noun form for a compound to begin with",
     ),
+    # The data gives a loanword in hiragana like any other kunyomi, as that is what a reading is
+    # matched in, whatever the text writes it in.
+    pytest.param(
+        "",
+        "頁[ページ]を 捲[めく]る",
+        False,
+        {
+            "kana_only": "ページを めくる",
+            "furigana": " 頁[ページ]を 捲[めく]る",
+            "furikanji": " ページ[頁]を めく[捲]る",
+            "kana_only split": "<kun>ページ</kun>を <kun>めく</kun><oku>る</oku>",
+            "furigana split": "<kun> 頁[ページ]</kun>を<kun> 捲[めく]</kun><oku>る</oku>",
+            "furikanji split": "<kun> ページ[頁]</kun>を<kun> めく[捲]</kun><oku>る</oku>",
+            "kana_only merged": "<kun>ページ</kun>を <kun>めく</kun><oku>る</oku>",
+            "furigana merged": "<kun> 頁[ページ]</kun>を<kun> 捲[めく]</kun><oku>る</oku>",
+            "furikanji merged": "<kun> ページ[頁]</kun>を<kun> めく[捲]</kun><oku>る</oku>",
+        },
+        id="a loanword is a kunyomi, and is read from katakana",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.
