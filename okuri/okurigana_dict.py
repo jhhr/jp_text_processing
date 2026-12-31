@@ -84,7 +84,10 @@ GODAN_ENDINGS: dict[str, PartOfSpeech] = {
 # Where a reading is shared by verbs of both kinds the value names the kanji that are meant, elsewhere
 # it is empty and they all are.
 GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
+    "あざ.ける": "",
+    "あぶら.ぎる": "",
     "いりま.じる": "",
+    "おも.ねる": "",
     "か.じる": "",
     "こ.じる": "",
     "し.げる": "",
@@ -95,8 +98,10 @@ GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
     "ふ.ける": "耽酖",
     "ふ.せる": "臥",
     "ま.じる": "",
+    "も.ぎる": "",
     "も.じる": "",
     "よ.ぎる": "",
+    "よみが.える": "",
 }
 ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     # There's no other way to write these, the kana before the る is all that the kanji has
@@ -114,6 +119,9 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "おい.る": "",
     "おち.る": "",
     "おびえ.る": "",
+    "おもいみ.る": "",
+    "おもんみ.る": "",
+    "かえりみ.る": "",
     "かさね.る": "",
     "かすめ.る": "",
     "かね.る": "",
@@ -124,8 +132,10 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "くい.る": "",
     "くれ.る": "",
     "こえ.る": "",
+    "こび.る": "",
     "こめ.る": "",
     "しい.る": "",
+    "しつけ.る": "",
     "すぎ.る": "",
     "すすめ.る": "",
     "すて.る": "",
@@ -146,6 +156,7 @@ ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     "まね.る": "",
     "みち.る": "",
     "むせ.る": "",
+    "めしい.る": "",
     "もだえ.る": "",
     "もぬけ.る": "",
     "やせ.る": "",
@@ -179,11 +190,12 @@ def get_verb_noun_form_okuri(dict_form_verb_okuri: str, kanji: str, kanji_readin
     pos = get_part_of_speech(dict_form_verb_okuri, kanji, kanji_reading)
     if pos is None:
         return ""
-    # All the godan verbs, including special class 来る, 問う, 有る, 切る
+    # All the godan verbs, including special class 来る, 問う, 有る, 切る, 行く
     if pos in [
         "v5b",
         "v5g",
         "v5k",
+        "v5k-s",
         "v5m",
         "v5n",
         "v5r",
