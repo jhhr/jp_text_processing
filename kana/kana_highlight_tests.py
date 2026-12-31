@@ -4129,6 +4129,23 @@ CASES = [
         },
         id="恐しい is おそろしい with the ろ in the reading",
     ),
+    pytest.param(
+        "",
+        "臍帯[さいたい]",
+        False,
+        {
+            "kana_only": "さいたい",
+            "furigana": " 臍帯[さいたい]",
+            "furikanji": " さいたい[臍帯]",
+            "kana_only split": "<on>さい</on><on>たい</on>",
+            "furigana split": "<on> 臍[さい]</on><on> 帯[たい]</on>",
+            "furikanji split": "<on> さい[臍]</on><on> たい[帯]</on>",
+            "kana_only merged": "<on>さいたい</on>",
+            "furigana merged": "<on> 臍帯[さいたい]</on>",
+            "furikanji merged": "<on> さいたい[臍帯]</on>",
+        },
+        id="サイ is an onyomi of 臍 as セイ is",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.
