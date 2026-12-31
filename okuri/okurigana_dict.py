@@ -84,8 +84,10 @@ GODAN_ENDINGS: dict[str, PartOfSpeech] = {
 # Where a reading is shared by verbs of both kinds the value names the kanji that are meant, elsewhere
 # it is empty and they all are.
 GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
+    "あざ.ける": "",
     "あぶら.ぎる": "",
     "いりま.じる": "",
+    "おも.ねる": "",
     "か.じる": "",
     "こ.じる": "",
     "し.げる": "",
@@ -99,6 +101,7 @@ GODAN_WRITTEN_AS_ICHIDAN: dict[str, str] = {
     "も.ぎる": "",
     "も.じる": "",
     "よ.ぎる": "",
+    "よみが.える": "",
 }
 ICHIDAN_WRITTEN_AS_GODAN: dict[str, str] = {
     # There's no other way to write these, the kana before the る is all that the kanji has

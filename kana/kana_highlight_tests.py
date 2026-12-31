@@ -4111,6 +4111,24 @@ CASES = [
         },
         id="花やぐ is not a kunyomi of 花, for the や after the noun",
     ),
+    # Older texts leave out more of the okurigana: 恐しい for 恐ろしい, 冷い for 冷たい.
+    pytest.param(
+        "",
+        "恐[おそろ]しかった",
+        False,
+        {
+            "kana_only": "おそろしかった",
+            "furigana": " 恐[おそろ]しかった",
+            "furikanji": " おそろ[恐]しかった",
+            "kana_only split": "<kun>おそろ</kun><oku>しかった</oku>",
+            "furigana split": "<kun> 恐[おそろ]</kun><oku>しかった</oku>",
+            "furikanji split": "<kun> おそろ[恐]</kun><oku>しかった</oku>",
+            "kana_only merged": "<kun>おそろ</kun><oku>しかった</oku>",
+            "furigana merged": "<kun> 恐[おそろ]</kun><oku>しかった</oku>",
+            "furikanji merged": "<kun> おそろ[恐]</kun><oku>しかった</oku>",
+        },
+        id="恐しい is おそろしい with the ろ in the reading",
+    ),
     # 五分の is cut 五|分の, the 分の of 三分の一. That is a noun begun on the word's last kanji
     # and not a tail of 五分: taken for a lexical suffix, the way こ is one in 餡こ, it would
     # make ぶ a kunyomi.
